@@ -32,10 +32,10 @@
   output * bg /home/antsoftware21/Imágenes/Wallpapers/Lucky-Star/2-Kagami.jpg fill
 
   # Ejecuta el Bloqueo y la Suspension
-  exec swayidle -w \
-       timeout 300 'swaylock --screenshots --clock --indicator --indicator-radius 100 --indicator-thickness 7 --effect-blur 7x5 --effect-vignette 0.5:0.5 --grace 2 --fade-in 0.2' \
-       timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-       before-sleep 'swaylock --screenshots --clock --indicator --indicator-radius 100 --indicator-thickness 7 --effect-blur 7x5 --effect-vignette 0.5:0.5 --grace 2 --fade-in 0.2'
+  exec_always pkill -x swayidle || true; exec swayidle -w \
+    timeout 300 'swaylock -f --screenshots --clock --indicator --indicator-radius 100 --indicator-thickness 7 --effect-blur 7x5 --effect-vignette 0.5:0.5 --grace 2 --fade-in 0.2' \
+    timeout 360 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"' \
+    before-sleep 'swaylock -f --screenshots --clock --indicator --indicator-radius 100 --indicator-thickness 7 --effect-blur 7x5 --effect-vignette 0.5:0.5 --grace 2 --fade-in 0.2'
 
 #==CONFIGURACION-DE-LAS-ENTRADAS==#
   # Configuracion del Panel Tactil  
@@ -137,6 +137,7 @@
 
   # Tecala para tomar una Captura de Pantalla
   bindsym Print exec mkdir -p ~/Imágenes/Capturas\ de\ pantalla/ && grim ~/Imágenes/Capturas\ de\ pantalla/$(date +%Y-%m-%d_%H-%m-%s).png
+  bindsym Shift+Print exec mkdir -p ~/Imágenes/Capturas\ de\ pantalla/ && grim -g "$(slurp)" ~/Imágenes/Capturas\ de\ pantalla/$(date +%Y-%m-%d_%H-%m-%s).png
 
   # Inicia pulsemixer
   bindsym $mod+o exec foot pulsemixer

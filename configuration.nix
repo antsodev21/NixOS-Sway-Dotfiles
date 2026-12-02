@@ -201,7 +201,7 @@
     # Entorno :
     rofi rofi-power-menu waybar swayidle swaylock-effects kanshi
     nwg-look pulsemixer bluetuith nemo engrampa zip unzip eom 
-    xdg-user-dirs xdg-desktop-portal
+    slurp xdg-user-dirs xdg-desktop-portal
 
     # Temas :  
     papirus-icon-theme graphite-cursors tokyonight-gtk-theme
