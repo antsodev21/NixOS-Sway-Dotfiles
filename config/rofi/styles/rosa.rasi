@@ -1,0 +1,15 @@
+// Tema Rosa
+* {
+    ls-bg:        #291522;
+    ls-bg-alt:    #1a0d16;
+    ls-fg:        #fdf0f6;
+    ls-comment:   #b57d9a;
+    ls-primary:   #ec4899;
+    ls-secondary: #8b5cf6;
+    ls-selected:  #4f223f;
+
+    window-bg:   rgba(41,21,34,0.9);
+    inputbar-bg: rgba(79,34,63,0.55);
+}
+
+@import "~/.config/rofi/config.rasi"

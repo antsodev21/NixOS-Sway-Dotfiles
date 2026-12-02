@@ -1,0 +1,15 @@
+// Tema Amarillo
+* {
+    ls-bg:        #292213;
+    ls-bg-alt:    #1a150b;
+    ls-fg:        #fef9ec;
+    ls-comment:   #b5a274;
+    ls-primary:   #eab308;
+    ls-secondary: #3b82f6;
+    ls-selected:  #4d3e1e;
+
+    window-bg:   rgba(41,34,19,0.9);
+    inputbar-bg: rgba(77,62,30,0.55);
+}
+
+@import "~/.config/rofi/config.rasi"

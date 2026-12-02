@@ -1,0 +1,15 @@
+// Tema Púrpura
+* {
+    ls-bg:        #21162e;
+    ls-bg-alt:    #150e1f;
+    ls-fg:        #f5efff;
+    ls-comment:   #9b7eb8;
+    ls-primary:   #a855f7;
+    ls-secondary: #f43f5e;
+    ls-selected:  #3c2459;
+
+    window-bg:   rgba(33,22,46,0.9);
+    inputbar-bg: rgba(60,36,89,0.55);
+}
+
+@import "~/.config/rofi/config.rasi"

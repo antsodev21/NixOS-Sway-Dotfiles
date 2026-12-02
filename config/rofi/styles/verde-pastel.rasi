@@ -1,0 +1,15 @@
+// Tema Verde Pastel
+* {
+    ls-bg:        #222b2a;
+    ls-bg-alt:    #181f1e;
+    ls-fg:        #eceaf4;
+    ls-comment:   #909f9c;
+    ls-primary:   #86c9a0;
+    ls-secondary: #e88ca0;
+    ls-selected:  #5a6062;
+
+    window-bg:   rgba(34,43,42,0.9);
+    inputbar-bg: rgba(90,96,98,0.5);
+}
+
+@import "~/.config/rofi/config.rasi"

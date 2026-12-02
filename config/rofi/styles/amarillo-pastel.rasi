@@ -1,0 +1,15 @@
+// Tema Amarillo Pastel
+* {
+    ls-bg:        #2e2a26;
+    ls-bg-alt:    #1f1c19;
+    ls-fg:        #eceaf4;
+    ls-comment:   #9f969b;
+    ls-primary:   #e8c87e;
+    ls-secondary: #8fb4e0;
+    ls-selected:  #635f5f;
+
+    window-bg:   rgba(46,42,38,0.9);
+    inputbar-bg: rgba(99,95,95,0.5);
+}
+
+@import "~/.config/rofi/config.rasi"

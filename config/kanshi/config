@@ -1,0 +1,23 @@
+#==ASUS-VIVOBOOK==#
+# Solo Pantalla 
+profile {
+    output eDP-1 enable mode 1920x1080 position 0,0
+}
+
+# Pantalla y Monitor
+profile {
+    output eDP-1 enable mode 1920x1080 position 0,450
+    output HDMI-A-1 enable mode 1920x1080 position 1920,0
+}
+
+#==MACBOOK-PRO-2011==#
+# Solo Pantalla
+# profile {
+#     output eDP-1 enable mode 1280x800 position 0,0
+# }
+
+# Pantalla y Monitor
+# profile {
+#     output eDP-1 enable mode 1280x800 position 0,620
+#     output HDMI-A-1 enable mode 1920x1080 position 1920,0
+# }

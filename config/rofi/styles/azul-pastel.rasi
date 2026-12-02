@@ -1,0 +1,15 @@
+// Tema Azul Pastel
+* {
+    ls-bg:        #232530;
+    ls-bg-alt:    #1a1921;
+    ls-fg:        #eceaf4;
+    ls-comment:   #9899a9;
+    ls-primary:   #6f8fdd;
+    ls-secondary: #e88ca0;
+    ls-selected:  #5b5c66;
+
+    window-bg:   rgba(35,37,48,0.9);
+    inputbar-bg: rgba(91,92,102,0.5);
+}
+
+@import "~/.config/rofi/config.rasi"

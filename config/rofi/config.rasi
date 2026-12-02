@@ -1,0 +1,151 @@
+//=CONFIGURACION-GENERAL=//
+configuration {
+    modi:                       "drun,run,window";
+    show-icons:                 true;
+    display-drun:               "Apps";
+    display-run:                "Run";
+    display-window:             "Win";
+    drun-display-format:        "{icon} {name}";
+    window-format:              "{w} · {c} · {t}";
+    font:                       "JetBrainsMono Nerd Font 11";
+    icon-theme:                 "Papirus-Dark";
+}
+
+//=CONFIGURACION-DE-ESTILO=//
+* {
+    background:                  @ls-bg;
+    background-alt:              @ls-bg-alt;
+    foreground:                  @ls-fg;
+    accent:                      @ls-primary;
+    selected:                    @ls-selected;
+
+    background-color:            transparent;
+    text-color:                  @foreground;
+}
+
+window {
+    transparency:                "real";
+    location:                    center;
+    anchor:                      center;
+    fullscreen:                  false;
+    width:                       600px;
+
+    enabled:                     true;
+    border:                      2px solid;
+    border-radius:               12px;
+    border-color:                @accent;
+
+    background-color:            @window-bg;
+    cursor:                      "default";
+}
+
+inputbar {
+    enabled:                     true;
+    spacing:                     10px;
+    padding:                     12px;
+    border-radius:               8px;
+
+    background-color:            @inputbar-bg;
+    text-color:                  @ls-fg;
+    children:                    [ "prompt", "entry" ];
+}
+
+listview {
+    enabled:                     true;
+    columns:                     1;
+    lines:                       8;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+
+    spacing:                     6px;
+    padding:                     5px 0px 0px 0px;
+
+    background-color:            transparent;
+    text-color:                  @ls-fg;
+}
+
+mainbox {
+    enabled:                     true;
+    spacing:                     15px;
+    padding:                     20px;
+    background-color:            transparent;
+    children:                    [ "inputbar", "listview", "mode-switcher" ];
+}
+
+prompt {
+    enabled:                     true;
+    background-color:            transparent;
+    text-color:                  @ls-primary;
+    font:                        "JetBrainsMono Nerd Font Bold 11";
+}
+
+entry {
+    enabled:                     true;
+    background-color:            transparent;
+    text-color:                  inherit;
+    cursor:                      text;
+    placeholder:                 "Buscar...";
+    placeholder-color:           @ls-comment;
+}
+
+element {
+    enabled:                     true;
+    spacing:                     10px;
+    padding:                     8px;
+    border-radius:               6px;
+    background-color:            transparent;
+    text-color:                  @foreground;
+    cursor:                      pointer;
+}
+
+element normal.normal {
+    background-color:            transparent;
+    text-color:                  @foreground;
+}
+
+element alternate.normal {
+    background-color:            transparent;
+    text-color:                  @foreground;
+}
+
+element selected.normal {
+    background-color:            @selected;
+    text-color:                  @ls-secondary;
+}
+
+element-icon {
+    background-color:            transparent;
+    text-color:                  inherit;
+    size:                        24px;
+    cursor:                      inherit;
+}
+
+element-text {
+    background-color:            transparent;
+    text-color:                  inherit;
+    cursor:                      inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.0;
+}
+
+mode-switcher {
+    enabled:                     true;
+    spacing:                     10px;
+    background-color:            transparent;
+    text-color:                  @foreground;
+}
+
+button {
+    padding:                     6px;
+    border-radius:               6px;
+    background-color:            @background-alt;
+    text-color:                  inherit;
+    cursor:                      pointer;
+}
+
+button selected {
+    background-color:            @accent;
+    text-color:                  @ls-bg-alt;
+}

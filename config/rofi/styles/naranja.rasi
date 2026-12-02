@@ -1,0 +1,15 @@
+// Tema Naranja
+* {
+    ls-bg:        #2b1a12;
+    ls-bg-alt:    #1c100b;
+    ls-fg:        #fff5ed;
+    ls-comment:   #b88b70;
+    ls-primary:   #f97316;
+    ls-secondary: #f43f5e;
+    ls-selected:  #522e1d;
+
+    window-bg:   rgba(43,26,18,0.9);
+    inputbar-bg: rgba(82,46,29,0.55);
+}
+
+@import "~/.config/rofi/config.rasi"

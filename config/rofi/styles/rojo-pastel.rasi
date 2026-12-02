@@ -1,0 +1,15 @@
+// Tema Rojo Pastel
+* {
+    ls-bg:        #2e2228;
+    ls-bg-alt:    #1f181d;
+    ls-fg:        #eceaf4;
+    ls-comment:   #9e98a2;
+    ls-primary:   #e0708a;
+    ls-secondary: #5f6fae;
+    ls-selected:  #635a61;
+
+    window-bg:   rgba(46,34,40,0.9);
+    inputbar-bg: rgba(99,90,97,0.5);
+}
+
+@import "~/.config/rofi/config.rasi"

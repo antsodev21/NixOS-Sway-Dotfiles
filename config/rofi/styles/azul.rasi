@@ -1,0 +1,15 @@
+// Tema Azul
+* {
+    ls-bg:        #161b2e;
+    ls-bg-alt:    #0f1220;
+    ls-fg:        #eef2ff;
+    ls-comment:   #7c8bb8;
+    ls-primary:   #3b82f6;
+    ls-secondary: #f43f5e;
+    ls-selected:  #26345c;
+
+    window-bg:   rgba(22,27,46,0.9);
+    inputbar-bg: rgba(38,52,92,0.55);
+}
+
+@import "~/.config/rofi/config.rasi"

@@ -1,0 +1,15 @@
+// Tema Verde
+* {
+    ls-bg:        #132620;
+    ls-bg-alt:    #0b1713;
+    ls-fg:        #eefcf7;
+    ls-comment:   #74a896;
+    ls-primary:   #22c55e;
+    ls-secondary: #f43f5e;
+    ls-selected:  #1f473a;
+
+    window-bg:   rgba(19,38,32,0.9);
+    inputbar-bg: rgba(31,71,58,0.55);
+}
+
+@import "~/.config/rofi/config.rasi"

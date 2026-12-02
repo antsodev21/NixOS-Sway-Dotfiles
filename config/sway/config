@@ -1,0 +1,247 @@
+#==VARIABLES==#
+  # Variable de la Tecla Super
+  set $mod Mod4
+
+  # Variable de la Terminal
+  set $term kitty
+
+  # Variable del Gestor de Archivos
+  set $files nemo
+
+  # Variable del Navegador
+  set $browser librewolf
+
+  # Variable para el tema de Rofi
+  set $rofi-theme ~/.config/rofi/styles/purpura-pastel.rasi
+
+  # Variable para el tema de Waybar
+  set $waybar-theme ~/.config/waybar/styles/style-rainbow.css
+
+#==AUTOARRANQUE==#
+  # Waybar
+  exec waybar -s $waybar-theme &
+
+  # Kanshi 
+  exec_always kanshi &
+
+  # Agente Polkit de MATE
+  exec /usr/libexec/polkit-mate-authentication-agent-1
+
+#==CONFIGURACION-DE-LAS-SALIDAS==#
+  # Establece el Wallpaper
+  output * bg /home/antsoftware21/Imágenes/Wallpapers/Lucky-Star/2-Kagami.jpg fill
+
+  # Ejecuta el Bloqueo y la Suspension
+  exec swayidle -w \
+       timeout 300 'swaylock --screenshots --clock --indicator --indicator-radius 100 --indicator-thickness 7 --effect-blur 7x5 --effect-vignette 0.5:0.5 --grace 2 --fade-in 0.2' \
+       timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+       before-sleep 'swaylock --screenshots --clock --indicator --indicator-radius 100 --indicator-thickness 7 --effect-blur 7x5 --effect-vignette 0.5:0.5 --grace 2 --fade-in 0.2'
+
+#==CONFIGURACION-DE-LAS-ENTRADAS==#
+  # Configuracion del Panel Tactil  
+  input type:touchpad {
+      dwt disable
+      tap enabled
+      natural_scroll enabled
+      middle_emulation enabled
+  }
+
+  # Configuracion del Teclado
+  input type:keyboard {
+     xkb_layout "es"
+  }
+
+#==ATAJOS-DE-APLICACIONES==#
+  # Inicia la Terminal
+  bindsym $mod+Return exec $term
+
+  # Inicia el Gestor de Archivos
+  bindsym $mod+a exec $files
+
+  # Inicia el Navegador Web
+  bindsym $mod+n exec $browser
+
+#==ATAJOS-DEL-SISTEMA==#
+  # Mata las Ventanas
+  bindsym $mod+w kill
+
+  # Recarga el Archivo de Configuracion
+  bindsym $mod+Shift+r reload
+
+  # Sale de Sway
+  bindsym $mod+Shift+q exec swaymsg exit
+
+  # Inicia el Menu de Rofi
+  bindsym $mod+m exec rofi -show drun -theme $rofi-theme
+
+  # Permite modificar las Ventanas Flotantes con el Raton
+  floating_modifier $mod normal
+
+#==ATAJOS-DE-LOS-WORKSPACES==#
+  # Cambia de Espacio de Trabajo
+  bindsym $mod+1 workspace number 1
+  bindsym $mod+2 workspace number 2
+  bindsym $mod+3 workspace number 3
+  bindsym $mod+4 workspace number 4
+  bindsym $mod+5 workspace number 5
+
+  # Mueve la Ventana a Otros Espacios de Trabajo
+  bindsym $mod+Shift+1 move container to workspace number 1
+  bindsym $mod+Shift+2 move container to workspace number 2
+  bindsym $mod+Shift+3 move container to workspace number 3
+  bindsym $mod+Shift+4 move container to workspace number 4
+  bindsym $mod+Shift+5 move container to workspace number 5
+
+#==ATAJOS-PARA-MOVERSE==#
+  # Mueve el Foco en Diferentes Direcciones
+  bindsym $mod+Left focus left
+  bindsym $mod+Down focus down
+  bindsym $mod+Up focus up
+  bindsym $mod+Right focus right
+
+  # Mueve la Ventana a Diferentes Direcciones
+  bindsym $mod+Shift+Left move left
+  bindsym $mod+Shift+Down move down
+  bindsym $mod+Shift+Up move up
+  bindsym $mod+Shift+Right move right
+
+#==LAYOUTS==#
+  # Ventanas Horizontales 
+  bindsym $mod+b splith
+
+  # Ventanas Verticales
+  bindsym $mod+v splitv
+
+  # Ventanas en Pantalla Completa
+  bindsym $mod+f fullscreen
+
+  # Cambia entre Ventanas en Mosaico o Flotante
+  bindsym $mod+Shift+space floating toggle
+
+  # Cambia el Foco entre Ventanas en Mosaico o Flotantes
+  bindsym $mod+space focus mode_toggle
+
+#==ATAJOS-DE-UTILIDADES==#
+  # Teclas Especiales para Ajustar el Sonido
+  bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
+  bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
+  bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
+  bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
+
+  # Teclas Especiales para Ajustar el Brillo
+  bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+  bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+
+  # Inicia el Menu de Opciones de Apagado
+  bindsym XF86PowerOff exec rofi -show power-menu -modi power-menu:rofi-power-menu -theme $rofi-theme
+
+  # Tecala para tomar una Captura de Pantalla
+  bindsym Print exec mkdir -p ~/Imágenes/Capturas\ de\ pantalla/ && grim ~/Imágenes/Capturas\ de\ pantalla/$(date +%Y-%m-%d_%H-%m-%s).png
+
+  # Inicia pulsemixer
+  bindsym $mod+o exec foot pulsemixer
+
+  # Inicia bluetuith
+  bindsym $mod+i exec foot bluetuith
+
+  # Inicia nmtui
+  bindsym $mod+u exec foot nmtui
+
+#==ASPECTO-DEL-WM==#
+  # Configuracion de las Gaps
+  gaps outer 6
+  gaps inner 6
+
+  # Configuracion del Tamaño de los Bordes
+  default_border pixel 3
+  default_floating_border pixel 4
+
+  # Configuracion del Color del Borde
+    # Azul
+    # client.focused          #2563eb #2563eb #ffffff #ef4444 #2563eb
+    # client.focused_inactive #1e293b #0f172a #94a3b8 #0f172a #1e293b
+    # client.unfocused        #0f172a #0f172a #94a3b8 #0f172a #0f172a
+
+    # Azul pastel
+    # client.focused          #6f8fdd #6f8fdd #101018 #e88ca0 #6f8fdd
+    # client.focused_inactive #232530 #1a1921 #9899a9 #1a1921 #232530
+    # client.unfocused        #1a1921 #1a1921 #9899a9 #1a1921 #1a1921
+
+    # Purpura
+    # client.focused          #7e22ce #7e22ce #ffffff #ec4899 #7e22ce
+    # client.focused_inactive #271a36 #160e21 #9d8fb0 #160e21 #271a36
+    # client.unfocused        #160e21 #160e21 #9d8fb0 #160e21 #160e21
+
+    # Purpura pastel
+    client.focused          #c6a9ec #c6a9ec #101018 #e88ca0 #c6a9ec  
+    client.focused_inactive #2a2430 #1c1821 #9b8ca1 #1c1821 #2a2430  
+    client.unfocused        #1c1821 #1c1821 #9b8ca1 #1c1821 #1c1821  
+
+    # Lavanda
+    # client.focused          #8b5cf6 #8b5cf6 #ffffff #f43f5e #8b5cf6
+    # client.focused_inactive #28203b #171224 #a196b8 #171224 #28203b
+    # client.unfocused        #171224 #171224 #a196b8 #171224 #171224
+
+    # Lavanda pastel
+    # client.focused          #cdb2f0 #cdb2f0 #101018 #e88ca0 #cdb2f0
+    # client.focused_inactive #2b2531 #1d1821 #9f93ab #1d1821 #2b2531
+    # client.unfocused        #1d1821 #1d1821 #9f93ab #1d1821 #1d1821
+
+    # Rosa
+    # client.focused          #ec4899 #ec4899 #ffffff #8b5cf6 #ec4899
+    # client.focused_inactive #331826 #1f0d16 #ad8e9e #1f0d16 #331826
+    # client.unfocused        #1f0d16 #1f0d16 #ad8e9e #1f0d16 #1f0d16
+
+    # Rosa pastel
+    # client.focused          #f0a8bc #f0a8bc #101018 #a68fd6 #f0a8bc
+    # client.focused_inactive #2b2329 #1d181e #9f919b #1d181e #2b2329
+    # client.unfocused        #1d181e #1d181e #9f919b #1d181e #1d181e
+
+    # Rojo
+    # client.focused          #dc2626 #dc2626 #ffffff #3b82f6 #dc2626
+    # client.focused_inactive #331818 #1f0e0e #ab9191 #1f0e0e #331818
+    # client.unfocused        #1f0e0e #1f0e0e #ab9191 #1f0e0e #1f0e0e
+
+    # Rojo pastel
+    # client.focused          #e0708a #e0708a #101018 #5f6fae #e0708a
+    # client.focused_inactive #2e2228 #1f181d #9e98a2 #1f181d #2e2228
+    # client.unfocused        #1f181d #1f181d #9e98a2 #1f181d #1f181d
+
+    # Verde
+    # client.focused          #16a34a #16a34a #ffffff #ef4444 #16a34a
+    # client.focused_inactive #162b20 #0d1a13 #8ca698 #0d1a13 #162b20
+    # client.unfocused        #0d1a13 #0d1a13 #8ca698 #0d1a13 #0d1a13
+
+    # Verde pastel
+    # client.focused          #86c9a0 #86c9a0 #101018 #e88ca0 #86c9a0
+    # client.focused_inactive #222b2a #181f1e #909f9c #181f1e #222b2a
+    # client.unfocused        #181f1e #181f1e #909f9c #181f1e #181f1e
+
+    # Amarillo
+    # client.focused          #eab308 #eab308 #101018 #3b82f6 #eab308
+    # client.focused_inactive #302814 #1c170b #a89f88 #1c170b #302814
+    # client.unfocused        #1c170b #1c170b #a89f88 #1c170b #1c170b
+
+    # Amarillo pastel
+    # client.focused          #e8c87e #e8c87e #101018 #8fb4e0 #e8c87e
+    # client.focused_inactive #2e2a26 #1f1c19 #9f969b #1f1c19 #2e2a26
+    # client.unfocused        #1f1c19 #1f1c19 #9f969b #1f1c19 #1f1c19
+
+    # Naranja
+    # client.focused          #ea580c #ea580c #ffffff #ef4444 #ea580c
+    # client.focused_inactive #331e14 #1f110b #ab968c #1f110b #331e14
+    # client.unfocused        #1f110b #1f110b #ab968c #1f110b #1f110b
+
+    # Naranja pastel
+    # client.focused          #d69a6e #d69a6e #101018 #e88ca0 #d69a6e
+    # client.focused_inactive #2e2828 #1f1b1b #9b959e #1f1b1b #2e2828
+    # client.unfocused        #1f1b1b #1f1b1b #9b959e #1f1b1b #1f1b1b
+
+  # Efecto Blur de las Ventanas
+  blur enable
+
+  # Activa la Transparencia de las Ventanas
+  for_window [class=".*"] opacity 0.80
+  for_window [app_id=".*"] opacity 0.80
+
+include /etc/sway/config.d/*

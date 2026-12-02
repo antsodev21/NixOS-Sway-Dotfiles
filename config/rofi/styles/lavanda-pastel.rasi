@@ -1,0 +1,15 @@
+// Tema Lavanda Pastel
+* {
+    ls-bg:        #2b2531;
+    ls-bg-alt:    #1d1821;
+    ls-fg:        #eceaf4;
+    ls-comment:   #9f93ab;
+    ls-primary:   #cdb2f0;
+    ls-secondary: #e88ca0;
+    ls-selected:  #615c67;
+
+    window-bg:   rgba(43,37,49,0.9);
+    inputbar-bg: rgba(97,92,103,0.5);
+}
+
+@import "~/.config/rofi/config.rasi"
