@@ -29,12 +29,12 @@
 
 #==CONFIGURACION-DE-LAS-SALIDAS==#
   # Establece el Wallpaper
-  output * bg /home/antsoftware21/Imágenes/Wallpapers/Lucky-Star/2-Kagami.jpg fill
+  output * bg /home/antsoftware21/Imágenes/Wallpapers/Deltarune/3-A-CYBER-WORLD.jpeg fill
 
   # Ejecuta el Bloqueo y la Suspension
-  exec_always pkill -x swayidle || true; exec swayidle -w \
-    timeout 240 'swaylock -f --screenshots --clock --indicator --indicator-radius 100 --indicator-thickness 7 --effect-blur 7x5 --effect-vignette 0.5:0.5 --grace 2 --fade-in 0.2' \
-    timeout 360 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"' \
+  exec swayidle -w \
+    timeout 180 'swaylock -f --screenshots --clock --indicator --indicator-radius 100 --indicator-thickness 7 --effect-blur 7x5 --effect-vignette 0.5:0.5 --grace 2 --fade-in 0.2' \
+    timeout 200 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"' \
     before-sleep 'swaylock -f --screenshots --clock --indicator --indicator-radius 100 --indicator-thickness 7 --effect-blur 7x5 --effect-vignette 0.5:0.5 --grace 2 --fade-in 0.2'
 
 #==CONFIGURACION-DE-LAS-ENTRADAS==#
