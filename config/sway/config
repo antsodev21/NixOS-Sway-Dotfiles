@@ -21,15 +21,16 @@
   # Waybar
   exec waybar -s $waybar-theme &
 
-  # Kanshi 
-  exec_always kanshi &
-
   # Agente Polkit de MATE
   exec /usr/libexec/polkit-mate-authentication-agent-1
 
 #==CONFIGURACION-DE-LAS-SALIDAS==#
   # Establece el Wallpaper
-  output * bg /home/antsoftware21/Imágenes/Wallpapers/Deltarune/3-A-CYBER-WORLD.jpeg fill
+  output * bg /home/antsoftware21/Imágenes/Wallpapers/Lucky-Star/2-Kagami.jpg fill
+
+  # Posicion de Monitores
+  output eDP-1 pos 0 0
+  output HDMI-A-1 pos 1920 -450
 
   # Ejecuta el Bloqueo y la Suspension
   exec swayidle -w \
@@ -159,84 +160,84 @@
 
   # Configuracion del Color del Borde
     # Azul
-    # client.focused          #2563eb #2563eb #ffffff #ef4444 #2563eb
-    # client.focused_inactive #1e293b #0f172a #94a3b8 #0f172a #1e293b
-    # client.unfocused        #0f172a #0f172a #94a3b8 #0f172a #0f172a
+    # client.focused          #2563eb #2563eb #ffffff #60a5fa #2563eb
+    # client.focused_inactive          #1e3a8a #172554 #bfdbfe #1e3a8a #172554
+    # client.unfocused          #172554 #172554 #93c5fd #172554 #172554
 
     # Azul pastel
-    # client.focused          #6f8fdd #6f8fdd #101018 #e88ca0 #6f8fdd
-    # client.focused_inactive #232530 #1a1921 #9899a9 #1a1921 #232530
-    # client.unfocused        #1a1921 #1a1921 #9899a9 #1a1921 #1a1921
+    # client.focused          #6f8fdd #6f8fdd #101018 #9db4f5 #6f8fdd
+    # client.focused_inactive          #40538f #2a365f #c7d2f5 #40538f #2a365f
+    # client.unfocused          #2a365f #2a365f #aebbf0 #2a365f #2a365f
 
     # Purpura
-    # client.focused          #7e22ce #7e22ce #ffffff #ec4899 #7e22ce
-    # client.focused_inactive #271a36 #160e21 #9d8fb0 #160e21 #271a36
-    # client.unfocused        #160e21 #160e21 #9d8fb0 #160e21 #160e21
+    # client.focused          #7e22ce #7e22ce #ffffff #a855f7 #7e22ce
+    # client.focused_inactive          #581c87 #3b0764 #d8b4fe #581c87 #3b0764
+    # client.unfocused          #3b0764 #3b0764 #c084fc #3b0764 #3b0764
 
     # Purpura pastel
-    client.focused          #c6a9ec #c6a9ec #101018 #e88ca0 #c6a9ec  
-    client.focused_inactive #2a2430 #1c1821 #9b8ca1 #1c1821 #2a2430  
-    client.unfocused        #1c1821 #1c1821 #9b8ca1 #1c1821 #1c1821  
+    client.focused          #c6a9ec #c6a9ec #101018 #e2d3f8 #c6a9ec
+    client.focused_inactive          #8a6fb8 #5c4a7d #ddd0f2 #8a6fb8 #5c4a7d
+    client.unfocused          #5c4a7d #5c4a7d #c3b3e3 #5c4a7d #5c4a7d
 
     # Lavanda
-    # client.focused          #8b5cf6 #8b5cf6 #ffffff #f43f5e #8b5cf6
-    # client.focused_inactive #28203b #171224 #a196b8 #171224 #28203b
-    # client.unfocused        #171224 #171224 #a196b8 #171224 #171224
+    # client.focused          #8b5cf6 #8b5cf6 #ffffff #c4b5fd #8b5cf6
+    # client.focused_inactive          #6d28d9 #4c1d95 #ddd6fe #6d28d9 #4c1d95
+    # client.unfocused          #4c1d95 #4c1d95 #c4b5fd #4c1d95 #4c1d95
 
     # Lavanda pastel
-    # client.focused          #cdb2f0 #cdb2f0 #101018 #e88ca0 #cdb2f0
-    # client.focused_inactive #2b2531 #1d1821 #9f93ab #1d1821 #2b2531
-    # client.unfocused        #1d1821 #1d1821 #9f93ab #1d1821 #1d1821
+    # client.focused          #cdb2f0 #cdb2f0 #101018 #e6dbfa #cdb2f0
+    # client.focused_inactive          #9678c8 #635083 #e3d8f7 #9678c8 #635083
+    # client.unfocused          #635083 #635083 #cdbff0 #635083 #635083
 
     # Rosa
-    # client.focused          #ec4899 #ec4899 #ffffff #8b5cf6 #ec4899
-    # client.focused_inactive #331826 #1f0d16 #ad8e9e #1f0d16 #331826
-    # client.unfocused        #1f0d16 #1f0d16 #ad8e9e #1f0d16 #1f0d16
+    # client.focused          #ec4899 #ec4899 #ffffff #f472b6 #ec4899
+    # client.focused_inactive          #be185d #831843 #fbcfe8 #be185d #831843
+    # client.unfocused          #831843 #831843 #f9a8d4 #831843 #831843
 
     # Rosa pastel
-    # client.focused          #f0a8bc #f0a8bc #101018 #a68fd6 #f0a8bc
-    # client.focused_inactive #2b2329 #1d181e #9f919b #1d181e #2b2329
-    # client.unfocused        #1d181e #1d181e #9f919b #1d181e #1d181e
+    # client.focused          #f0a8bc #f0a8bc #101018 #f8cdd9 #f0a8bc
+    # client.focused_inactive          #c06f88 #7f4453 #f6dbe3 #c06f88 #7f4453
+    # client.unfocused          #7f4453 #7f4453 #e8b7c4 #7f4453 #7f4453
 
     # Rojo
-    # client.focused          #dc2626 #dc2626 #ffffff #3b82f6 #dc2626
-    # client.focused_inactive #331818 #1f0e0e #ab9191 #1f0e0e #331818
-    # client.unfocused        #1f0e0e #1f0e0e #ab9191 #1f0e0e #1f0e0e
+    # client.focused          #dc2626 #dc2626 #ffffff #f87171 #dc2626
+    # client.focused_inactive          #991b1b #450a0a #fecaca #991b1b #450a0a
+    # client.unfocused          #450a0a #450a0a #fca5a5 #450a0a #450a0a
 
     # Rojo pastel
-    # client.focused          #e0708a #e0708a #101018 #5f6fae #e0708a
-    # client.focused_inactive #2e2228 #1f181d #9e98a2 #1f181d #2e2228
-    # client.unfocused        #1f181d #1f181d #9e98a2 #1f181d #1f181d
+    # client.focused          #e0708a #e0708a #101018 #f2a9bc #e0708a
+    # client.focused_inactive          #b44b64 #6e2f3d #f4c4d0 #b44b64 #6e2f3d
+    # client.unfocused          #6e2f3d #6e2f3d #e5a5b3 #6e2f3d #6e2f3d
 
     # Verde
-    # client.focused          #16a34a #16a34a #ffffff #ef4444 #16a34a
-    # client.focused_inactive #162b20 #0d1a13 #8ca698 #0d1a13 #162b20
-    # client.unfocused        #0d1a13 #0d1a13 #8ca698 #0d1a13 #0d1a13
+    # client.focused          #16a34a #16a34a #ffffff #4ade80 #16a34a
+    # client.focused_inactive          #166534 #052e16 #bbf7d0 #166534 #052e16
+    # client.unfocused          #052e16 #052e16 #86efac #052e16 #052e16
 
     # Verde pastel
-    # client.focused          #86c9a0 #86c9a0 #101018 #e88ca0 #86c9a0
-    # client.focused_inactive #222b2a #181f1e #909f9c #181f1e #222b2a
-    # client.unfocused        #181f1e #181f1e #909f9c #181f1e #181f1e
+    # client.focused          #86c9a0 #86c9a0 #101018 #b7e2c8 #86c9a0
+    # client.focused_inactive          #5e9a76 #3a5f49 #cdead9 #5e9a76 #3a5f49
+    # client.unfocused          #3a5f49 #3a5f49 #b5d6c3 #3a5f49 #3a5f49
 
     # Amarillo
-    # client.focused          #eab308 #eab308 #101018 #3b82f6 #eab308
-    # client.focused_inactive #302814 #1c170b #a89f88 #1c170b #302814
-    # client.unfocused        #1c170b #1c170b #a89f88 #1c170b #1c170b
+    # client.focused          #eab308 #eab308 #101018 #fde047 #eab308
+    # client.focused_inactive          #a16207 #422006 #fef08a #a16207 #422006
+    # client.unfocused          #422006 #422006 #fde047 #422006 #422006
 
     # Amarillo pastel
-    # client.focused          #e8c87e #e8c87e #101018 #8fb4e0 #e8c87e
-    # client.focused_inactive #2e2a26 #1f1c19 #9f969b #1f1c19 #2e2a26
-    # client.unfocused        #1f1c19 #1f1c19 #9f969b #1f1c19 #1f1c19
+    # client.focused          #e8c87e #e8c87e #101018 #f4e3b8 #e8c87e
+    # client.focused_inactive          #b99a55 #6b552e #f3e4c3 #b99a55 #6b552e
+    # client.unfocused          #6b552e #6b552e #dfc793 #6b552e #6b552e
 
     # Naranja
-    # client.focused          #ea580c #ea580c #ffffff #ef4444 #ea580c
-    # client.focused_inactive #331e14 #1f110b #ab968c #1f110b #331e14
-    # client.unfocused        #1f110b #1f110b #ab968c #1f110b #1f110b
+    # client.focused          #ea580c #ea580c #ffffff #fb923c #ea580c
+    # client.focused_inactive          #9a3412 #431407 #fed7aa #9a3412 #431407
+    # client.unfocused          #431407 #431407 #fdba74 #431407 #431407
 
     # Naranja pastel
-    # client.focused          #d69a6e #d69a6e #101018 #e88ca0 #d69a6e
-    # client.focused_inactive #2e2828 #1f1b1b #9b959e #1f1b1b #2e2828
-    # client.unfocused        #1f1b1b #1f1b1b #9b959e #1f1b1b #1f1b1b
+    # client.focused          #d69a6e #d69a6e #101018 #ecc3a4 #d69a6e
+    # client.focused_inactive          #a86f45 #5f3c26 #efd2ba #a86f45 #5f3c26
+    # client.unfocused          #5f3c26 #5f3c26 #d8b294 #5f3c26 #5f3c26
 
   # Efecto Blur de las Ventanas
   blur enable

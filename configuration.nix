@@ -6,17 +6,6 @@
       ./hardware-configuration.nix
     ];
 
-#==CONFIGURACION-DE-KERNEL-MODULES==#
-  # broadcom-sta-dkms
-  # boot.kernelModules = [ "wl" ];
-  # boot.extraModulePackages = [ config.boot.kernelPackages.broadcom_sta ];
-  # boot.blacklistedKernelModules = [ "b43" "bcma" "ssb" "brcmfmac" "brcmsmac" ];
-
-  # DKMS-Inseguros
-  # nixpkgs.config.permittedInsecurePackages = [
-  #   "broadcom-sta-6.30.223.271-57-6.18.64"
-  # ];
-
 #==CONFIGURACION-DE-GRUB-Y-SYSTEMD==#
   # Instala GRUB
 
@@ -56,9 +45,6 @@
 #==RED-E-INTERNET==#
   # Establece el Nombre del Host (Asus)
   networking.hostName = "NixOS-Vivobook-15";
-
-  # Establece el Nombre del Host (Macbook)
-  # networking.hostName = "NixOS-Macbook-Pro";
 
   # Habilita la Red
   networking.networkmanager.enable = true;
@@ -199,9 +185,9 @@
   # Lista de Paquetes
   environment.systemPackages = with pkgs; [
     # Entorno :
-    rofi rofi-power-menu waybar swayidle swaylock-effects kanshi
-    nwg-look pulsemixer bluetuith nemo engrampa zip unzip eom 
-    slurp xdg-user-dirs xdg-desktop-portal
+    rofi rofi-power-menu waybar swayidle swaylock-effects nwg-look 
+    pulsemixer bluetuith nemo engrampa zip unzip eom slurp xdg-user-dirs
+    xdg-desktop-portal
 
     # Temas :  
     papirus-icon-theme graphite-cursors tokyonight-gtk-theme
@@ -219,7 +205,7 @@
   # Aqui van las Fuentes Tipograficas
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
-    ];
+  ];
 
   # Habilita Steam
   programs.steam = {
