@@ -185,7 +185,7 @@
   # Lista de Paquetes
   environment.systemPackages = with pkgs; [
     # Entorno :
-    rofi rofi-power-menu waybar swayidle swaylock-effects nwg-look 
+    rofi rofi-power-menu waybar swayidle hyprlock nwg-look playerctl
     pulsemixer bluetuith nemo engrampa zip unzip eom slurp xdg-user-dirs
     xdg-desktop-portal
 

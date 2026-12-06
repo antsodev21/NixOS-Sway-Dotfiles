@@ -34,9 +34,9 @@
 
   # Ejecuta el Bloqueo y la Suspension
   exec swayidle -w \
-    timeout 180 'swaylock -f --screenshots --clock --indicator --indicator-radius 100 --indicator-thickness 7 --effect-blur 7x5 --effect-vignette 0.5:0.5 --grace 2 --fade-in 0.2' \
-    timeout 200 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"' \
-    before-sleep 'swaylock -f --screenshots --clock --indicator --indicator-radius 100 --indicator-thickness 7 --effect-blur 7x5 --effect-vignette 0.5:0.5 --grace 2 --fade-in 0.2'
+    timeout 180 'hyprlock &' \
+    timeout 200 'swaymsg "output * dpms off"' \
+    resume 'swaymsg "output * dpms on"'
 
 #==CONFIGURACION-DE-LAS-ENTRADAS==#
   # Configuracion del Panel Tactil  
@@ -71,9 +71,6 @@
 
   # Sale de Sway
   bindsym $mod+Shift+q exec swaymsg exit
-
-  # Inicia el Menu de Rofi
-  bindsym $mod+m exec rofi -show drun -theme $rofi-theme
 
   # Permite modificar las Ventanas Flotantes con el Raton
   floating_modifier $mod normal
@@ -133,6 +130,9 @@
   bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
   bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 
+  # Inicia el Menu de Rofi
+  bindsym $mod+m exec rofi -show drun -theme $rofi-theme
+
   # Inicia el Menu de Opciones de Apagado
   bindsym XF86PowerOff exec rofi -show power-menu -modi power-menu:rofi-power-menu -theme $rofi-theme
 
@@ -141,13 +141,13 @@
   bindsym Shift+Print exec mkdir -p ~/Imágenes/Capturas\ de\ pantalla/ && grim -g "$(slurp)" ~/Imágenes/Capturas\ de\ pantalla/$(date +%Y-%m-%d_%H-%m-%s).png
 
   # Inicia pulsemixer
-  bindsym $mod+o exec foot pulsemixer
+  bindsym $mod+o exec kitty pulsemixer
 
   # Inicia bluetuith
-  bindsym $mod+i exec foot bluetuith
+  bindsym $mod+i exec kitty bluetuith
 
   # Inicia nmtui
-  bindsym $mod+u exec foot nmtui
+  bindsym $mod+u exec kitty nmtui
 
 #==ASPECTO-DEL-WM==#
   # Configuracion de las Gaps
@@ -159,6 +159,7 @@
   default_floating_border pixel 4
 
   # Configuracion del Color del Borde
+
     # Azul
     # client.focused          #2563eb #2563eb #ffffff #60a5fa #2563eb
     # client.focused_inactive          #1e3a8a #172554 #bfdbfe #1e3a8a #172554
