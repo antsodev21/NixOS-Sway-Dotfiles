@@ -5,7 +5,7 @@
     ls-fg:        #fff5ed;
     ls-comment:   #b88b70;
     ls-primary:   #f97316;
-    ls-secondary: #f43f5e;
+    ls-secondary: #fb923c;
     ls-selected:  #522e1d;
 
     window-bg:   rgba(43,26,18,0.9);
