@@ -1,0 +1,10 @@
+# Perfil 1 : Solo pantalla del portatil
+profile solo_portatil {
+    output eDP-1 enable mode 1920x1080@60Hz position 0,0 scale 1.0
+}
+
+# Perfil 2: Portatil + Monitor
+profile portatil_y_monitor {
+    output eDP-1 enable mode 1920x1080@60Hz position 0,450 scale 1.0
+    output HDMI-A-1 enable mode 1920x1080@60Hz position 1920,0 scale 1.0
+}

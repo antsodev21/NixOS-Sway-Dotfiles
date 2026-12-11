@@ -21,6 +21,9 @@
   # Waybar
   exec waybar -s $waybar-theme &
 
+  # Kanshi
+  exec_always kanshi &
+
   # Agente Polkit de MATE
   exec /usr/libexec/polkit-mate-authentication-agent-1
 
@@ -28,14 +31,10 @@
   # Establece el Wallpaper
   output * bg /home/antsoftware21/Imágenes/Wallpapers/Lucky-Star/2-Kagami.jpg fill
 
-  # Posicion de Monitores
-  output eDP-1 pos 0 0
-  output HDMI-A-1 pos 1920 -450
-
   # Ejecuta el Bloqueo y la Suspension
   exec swayidle -w \
-    timeout 180 'hyprlock &' \
-    timeout 200 'swaymsg "output * dpms off"' \
+    timeout 280 'hyprlock &' \
+    timeout 315 'swaymsg "output * dpms off"' \
     resume 'swaymsg "output * dpms on"'
 
 #==CONFIGURACION-DE-LAS-ENTRADAS==#
