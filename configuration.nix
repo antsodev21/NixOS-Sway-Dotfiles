@@ -185,7 +185,7 @@
   # Lista de Paquetes
   environment.systemPackages = with pkgs; [
     # Entorno :
-    rofi rofi-power-menu waybar swayidle hyprlock nwg-look playerctl
+    rofi rofi-power-menu waybar swayidle hyprlock kanshi nwg-look playerctl
     pulsemixer bluetuith nemo engrampa zip unzip eom slurp xdg-user-dirs
     xdg-desktop-portal
 
@@ -205,6 +205,11 @@
   # Aqui van las Fuentes Tipograficas
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
+  ];
+
+  # Aqui van los Paquetes Inseguros
+  nixpkgs.config.permittedInsecurePackages = [
+    "cloud-hypervisor-53.1"
   ];
 
   # Habilita Steam
