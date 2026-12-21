@@ -6,7 +6,7 @@
       ./hardware-configuration.nix
     ];
 
-#==CONFIGURACION-DE-GRUB-Y-SYSTEMD==#
+#==CONFIGURACION-BASE==#
   # Instala GRUB
 
     # Modo UEFI  
@@ -25,6 +25,10 @@
 
   # Hace que SystemD Ignore el Boton de Apagado
   services.logind.settings.Login.HandlePowerKey = "ignore";
+  
+  # Instala el ultimo kernel disponible
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
 
   # Crea un servicio de usuario en SystemD para lanzar el agente gráfico de MATE
   systemd.user.services.mate-polkit-authentication-agent = {
