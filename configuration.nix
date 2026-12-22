@@ -203,7 +203,7 @@
     # Mis Programas :
     librewolf kitty discord telegram-desktop strawberry obs-studio
     vscodium obsidian libresprite krita kdePackages.kdenlive filezilla
-    vlc gimp nicotine-plus transmission_4 retroarch gearlever
+    vlc gimp nicotine-plus transmission_4 gearlever
   ];
 
   # Aqui van las Fuentes Tipograficas

@@ -27,7 +27,7 @@ EOF
 
 # Instala mis programas en flatpak
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install org.raspberrypi.rpi-imager ru.linux_gaming.PortProton org.vinegarhq.Sober org.kde.Platform/x86_64/6.10
+flatpak install org.raspberrypi.rpi-imager retroarch ru.linux_gaming.PortProton org.vinegarhq.Sober org.kde.Platform/x86_64/6.10
 flatpak remote-add --user --if-not-exists freesmlauncher https://flatpak.freesmlauncher.org/freesmlauncher.flatpakrepo
 flatpak install --user freesmlauncher org.freesmlauncher.FreesmLauncher
 
