@@ -29,7 +29,6 @@
   # Instala el ultimo kernel disponible
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-
   # Crea un servicio de usuario en SystemD para lanzar el agente gráfico de MATE
   systemd.user.services.mate-polkit-authentication-agent = {
     description = "MATE Polkit Authentication Agent";
@@ -62,7 +61,6 @@
 
   # Desabilita el Cortafuegos
   # networking.firewall.enable = false;
-
 
 #==SONIDO==#
   # Habilita y configura PipeWire
@@ -129,7 +127,6 @@
     wlr.enable = true;
     extraPortals = [ pkgs.xdg-desktop-portal-wlr ];
   };
-
 
 #==CONFIGURACION-DEL-USUARIO
   # Define el Usuario
@@ -242,7 +239,6 @@
       inherit pkgs;
     };
   };
-
 
 #==VERSION-DEL-ARCHIVO==#
   # Simplemente no toques esto a no ser que quieras Actualizar el Sistema
