@@ -7,6 +7,7 @@ La instalación es sencilla: simplemente, una vez que estés en el entorno míni
 # Componentes :
 - swayfx (Variante de Sway) como compositor
 - swaybg para el fondo de pantalla
+- grim como capturador de pantalla
 - swayidle para controlar el tiempo de la suspension
 - hyprlock para el bloqueo y suspension del equipo
 - kanshi para el manejo de monitores

@@ -11,11 +11,9 @@ sudo nix-channel --update && sudo nixos-rebuild switch --upgrade
 #==CONFIGURACION-DE-FLATPAK==#
 # Repositorios :
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --user --if-not-exists freesmlauncher https://flatpak.freesmlauncher.org/freesmlauncher.flatpakrepo
 
 # Programas :
-flatpak install org.raspberrypi.rpi-imager retroarch ru.linux_gaming.PortProton org.vinegarhq.Sober org.kde.Platform/x86_64/6.10
-flatpak install --user freesmlauncher org.freesmlauncher.FreesmLauncher
+flatpak install org.raspberrypi.rpi-imager retroarch ru.linux_gaming.PortProton org.vinegarhq.Sober
 
 #==CONFIGURACIONES==#
 # Copia los archivos de configuracion en ~/.config
@@ -35,4 +33,4 @@ fisher install IlanCosman/tide@v6
 EOF
 
 # Avisa de la existencia de mis apps en AppImage
-echo "No olvides instalar Osu! desde AppImage"
+echo "No olvides instalar Osu! y SKLauncher desde AppImage"
