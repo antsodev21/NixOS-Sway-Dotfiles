@@ -35,15 +35,19 @@
     wantedBy = [ "graphical-session.target" ];
     wants = [ "graphical-session.target" ];
     after = [ "graphical-session.target" ];
-
-  serviceConfig = {
-    Type = "simple";
-    ExecStart = "${pkgs.mate-polkit}/libexec/polkit-mate-authentication-agent-1";
-    Restart = "on-failure";
-    RestartSec = 1;
-    TimeoutStopSec = 10;
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = "${pkgs.mate-polkit}/libexec/polkit-mate-authentication-agent-1";
+      Restart = "on-failure";
+      RestartSec = 1;
+      TimeoutStopSec = 10;
     };
   };
+
+  # Hacer que QT use de forma predeterminada Breeze Dark
+  systemd.user.tmpfiles.rules = [
+    "L+ %h/.config/kdeglobals - - - - ${pkgs.kdePackages.breeze}/share/color-schemes/BreezeDark.colors"
+  ];
 
 #==RED-E-INTERNET==#
   # Establece el Nombre del Host (Asus)
@@ -186,12 +190,12 @@
   # Lista de Paquetes
   environment.systemPackages = with pkgs; [
     # Entorno :
-    rofi rofi-power-menu waybar swayidle hyprlock kanshi nwg-look playerctl
-    pulsemixer bluetuith nemo engrampa zip unzip eom slurp xdg-user-dirs
+    rofi rofi-power-menu waybar swayidle hyprlock kanshi kdePackages.plasma-integration 
+    nwg-look pulsemixer bluetuith nemo engrampa zip unzip eom slurp xdg-user-dirs
     xdg-desktop-portal
 
     # Temas :  
-    papirus-icon-theme graphite-cursors tokyonight-gtk-theme
+    papirus-icon-theme graphite-cursors tokyonight-gtk-theme kdePackages.breeze
 
     # Miscelaneos :
     ximimoments.katifetch git curl wget htop btop cava python3 pipx nyancat
@@ -238,6 +242,13 @@
     ximimoments = import (builtins.fetchTarball "https://github.com/ximimoments/nur-packages/archive/main.tar.gz") {
       inherit pkgs;
     };
+  };
+
+#==VARIABLES==#
+  # Variable de QT
+  environment.sessionVariables = {
+    QT_STYLE_OVERRIDE = "breeze";
+    QT_QPA_PLATFORMTHEME = "kde";
   };
 
 #==VERSION-DEL-ARCHIVO==#
