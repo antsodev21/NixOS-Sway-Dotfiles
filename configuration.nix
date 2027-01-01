@@ -252,6 +252,6 @@
   };
 
 #==VERSION-DEL-ARCHIVO==#
-  # Simplemente no toques esto a no ser que quieras Actualizar el Sistema
-  system.stateVersion = "26.05";
+  # Simplemente no toques esto que haya una version nueva de NixOS y reinstales el sistema
+  system.stateVersion = "26.11";
 }
